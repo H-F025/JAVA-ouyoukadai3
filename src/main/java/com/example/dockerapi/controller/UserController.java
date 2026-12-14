@@ -22,20 +22,20 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
-    @GetMapping({"/api/users/{user_id}", "/users/{user_id}"})
+    @GetMapping({"/api/users/{user_id}"})
     public ResponseEntity<User> getUser(@PathVariable("user_id") Integer userId) {
         return userRepository.findById(userId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping({"/api/users", "/users"})
+    @PostMapping({"/api/users"})
     public ResponseEntity<User> createUser(@RequestBody User user) {
         User savedUser = userRepository.save(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
     }
 
-    @PutMapping({"/api/users/{user_id}", "/users/{user_id}"})
+    @PutMapping({"/api/users/{user_id}"})
     public ResponseEntity<User> updateUser(@PathVariable("user_id") Integer userId, @RequestBody User userDetails) {
         return userRepository.findById(userId)
                 .map(user -> {
@@ -47,7 +47,7 @@ public class UserController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping({"/api/users/{user_id}", "/users/{user_id}"})
+    @DeleteMapping({"/api/users/{user_id}"})
     public ResponseEntity<Void> deleteUser(@PathVariable("user_id") Integer userId) {
         if (!userRepository.existsById(userId)) {
             return ResponseEntity.notFound().build();
